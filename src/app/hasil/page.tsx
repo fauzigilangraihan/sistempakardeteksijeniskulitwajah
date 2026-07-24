@@ -90,8 +90,12 @@ export default function HasilPage() {
               Hasil Identifikasi Jenis Kulit Wajah
             </h1>
             <p className="text-[#846056] text-[11px] sm:text-sm mt-1">
-              Nama: <span className="font-bold text-[#2c1e1a]">{patientName}</span> | Tanggal:{' '}
-              {formattedDate}
+              {patientName && patientName.trim().toLowerCase() !== 'pasien' ? (
+                <>
+                  Nama: <span className="font-bold text-[#2c1e1a]">{patientName}</span> |{' '}
+                </>
+              ) : null}
+              Tanggal: {formattedDate}
             </p>
           </div>
 
@@ -133,7 +137,11 @@ export default function HasilPage() {
                 <span>Foto Pemindaian Wajah Anda Terverifikasi</span>
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#2c1e1a]">Nama: {patientName}</h3>
+                {patientName && patientName.trim().toLowerCase() !== 'pasien' && (
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#2c1e1a] mb-1">
+                    Nama: {patientName}
+                  </h3>
+                )}
                 <p className="text-[11px] sm:text-xs text-[#846056]">
                   Foto Wajah Berhasil Diambil dan Dihubungkan ke Analisis Certainty Factor
                 </p>
