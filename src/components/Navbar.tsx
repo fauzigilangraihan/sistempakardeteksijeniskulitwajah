@@ -99,14 +99,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="flex items-center md:hidden space-x-2">
-            <Link
-              href="/konsultasi"
-              className="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-extrabold text-white skin-gradient-btn shadow-xs"
-            >
-              <Activity className="w-3.5 h-3.5 mr-1" />
-              <span>Konsultasi</span>
-            </Link>
+          <div className="flex items-center md:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-xl bg-white border border-[#e8ded5] text-[#362723] focus:outline-none"
@@ -120,7 +113,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Navigation Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-[#e8ded5] px-4 pt-3 pb-6 space-y-3 shadow-md animate-in slide-in-from-top duration-200">
+        <div className="md:hidden bg-white border-b border-[#e8ded5] px-4 pt-3 pb-6 space-y-4 shadow-md animate-in slide-in-from-top duration-200">
           <div className="space-y-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -141,6 +134,17 @@ export function Navbar() {
                 </Link>
               );
             })}
+          </div>
+
+          {/* Mulai Konsultasi Button inside Drawer */}
+          <div className="pt-2">
+            <Link
+              href="/konsultasi"
+              className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl text-xs font-extrabold text-white skin-gradient-btn shadow-sm"
+            >
+              <Activity className="w-4 h-4 mr-2" />
+              <span>Mulai Konsultasi</span>
+            </Link>
           </div>
 
           {isAdminLoggedIn && (
