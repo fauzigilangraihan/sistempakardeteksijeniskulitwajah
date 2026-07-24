@@ -143,8 +143,10 @@ export default function KonsultasiPage() {
 
     const video = videoRef.current;
     const canvas = canvasRef.current;
-    canvas.width = 400;
-    canvas.height = 300;
+    
+    // Set canvas dimensions dynamically to match the actual stream resolution and prevent stretch/squish (gepeng)
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
 
     const ctx = canvas.getContext('2d');
     if (ctx) {
@@ -363,7 +365,7 @@ export default function KonsultasiPage() {
               <div className="flex flex-col sm:flex-row items-center gap-6">
                 {/* Photo Preview with Scanner Overlay */}
                 <div className="relative w-36 h-36 rounded-2xl overflow-hidden border-2 border-[#d97757] shadow-md shrink-0">
-                  <Image src={faceImage} alt="Foto Wajah Pasien" fill className="object-cover" />
+                  <Image src={faceImage} alt="Foto Wajah Anda" fill className="object-cover" />
                   {isScanning && (
                     <div className="absolute inset-0 bg-[#3a2723]/60 backdrop-blur-xs flex flex-col items-center justify-center text-white space-y-2">
                       <Loader2 className="w-8 h-8 animate-spin text-[#f5cac3]" />
@@ -426,7 +428,7 @@ export default function KonsultasiPage() {
           {/* Patient Name Input */}
           <div className="mt-6 pt-6 border-t border-[#e8dcd0]">
             <label className="block text-xs font-bold uppercase tracking-wider text-[#4a352f] mb-2">
-              Nama Pasien / Pengguna (Opsional)
+              Nama Pengguna / Anda (Opsional)
             </label>
             <input
               type="text"

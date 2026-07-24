@@ -90,7 +90,7 @@ export default function HasilPage() {
               Hasil Identifikasi Jenis Kulit Wajah
             </h1>
             <p className="text-[#846056] text-[11px] sm:text-sm mt-1">
-              Pasien: <span className="font-bold text-[#2c1e1a]">{patientName}</span> | Tanggal:{' '}
+              Nama: <span className="font-bold text-[#2c1e1a]">{patientName}</span> | Tanggal:{' '}
               {formattedDate}
             </p>
           </div>
@@ -120,20 +120,20 @@ export default function HasilPage() {
           </div>
         </div>
 
-        {/* Dedicated Patient Profile & Scanned Face Card (Single place for face photo) */}
+        {/* Dedicated User Profile & Scanned Face Card (Single place for face photo) */}
         {faceImage && (
           <div className="bg-white rounded-3xl p-5 sm:p-8 border-2 border-[#d97757]/30 shadow-md flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
             <div className="relative w-28 h-28 sm:w-40 sm:h-40 rounded-2xl overflow-hidden shadow-lg border-2 border-[#d97757] shrink-0">
-              <Image src={faceImage} alt="Foto Wajah Pasien" fill sizes="160px" className="object-cover" />
+              <Image src={faceImage} alt="Foto Wajah Anda" fill sizes="160px" className="object-cover" />
             </div>
 
             <div className="space-y-2 sm:space-y-3 text-center sm:text-left flex-1">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] sm:text-xs font-bold">
                 <ScanFace className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
-                <span>Foto Pemindaian Wajah Pasien Terverifikasi</span>
+                <span>Foto Pemindaian Wajah Anda Terverifikasi</span>
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#2c1e1a]">Pasien: {patientName}</h3>
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#2c1e1a]">Nama: {patientName}</h3>
                 <p className="text-[11px] sm:text-xs text-[#846056]">
                   Foto Wajah Berhasil Diambil dan Dihubungkan ke Analisis Certainty Factor
                 </p>
