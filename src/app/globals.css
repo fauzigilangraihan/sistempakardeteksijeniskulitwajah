@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fdfbf7;
+    --foreground: #2c1e1a;
+    --card: #ffffff;
+    --card-foreground: #2c1e1a;
+    --primary: #c87d55;
+    --primary-hover: #b56b43;
+    --primary-foreground: #ffffff;
+    --secondary: #f4ebe1;
+    --secondary-foreground: #4a352f;
+    --border: #e8dcd0;
+    --accent: #e28766;
+    --accent-light: #fbeee8;
+    --skin-nude: #f7ede2;
+    --skin-peach: #f5cac3;
+    --skin-bronze: #846056;
+    --skin-dark: #3a2723;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Luxury Skin-tone gradients */
+.skin-gradient-hero {
+  background: radial-gradient(circle at 10% 20%, rgba(245, 202, 195, 0.45) 0%, rgba(247, 237, 226, 0.6) 40%, rgba(253, 251, 247, 0.9) 80%);
+}
+
+.skin-gradient-card {
+  background: linear-gradient(135deg, #ffffff 0%, #faf4ed 100%);
+}
+
+.skin-gradient-btn {
+  background: linear-gradient(135deg, #d97757 0%, #b85b3b 100%);
+}
+
+.skin-gradient-btn:hover {
+  background: linear-gradient(135deg, #c86646 0%, #a44a2a 100%);
+}
+
+.skin-text-gradient {
+  background: linear-gradient(135deg, #b85b3b 0%, #846056 50%, #d97757 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism with skin nude tone */
+.skin-glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 220, 208, 0.8);
+  box-shadow: 0 10px 30px -10px rgba(184, 91, 59, 0.08);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7ede2;
+}
+::-webkit-scrollbar-thumb {
+  background: #d0b8a8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b89b88;
+}
+
+/* Micro-animations */
+@keyframes subtle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-subtle-bounce {
+  animation: subtle-bounce 3s ease-in-out infinite;
+}
+
+/* Print styles for diagnosis report */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .skin-glass-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    background: white !important;
+  }
 }
