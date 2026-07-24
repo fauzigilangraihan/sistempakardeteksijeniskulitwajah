@@ -207,7 +207,7 @@ export default function HomePage() {
                   <span className="text-[10px] sm:text-[11px] font-bold text-[#786158] uppercase tracking-wider block mb-1.5">
                     Solusi:
                   </span>
-                  <p className="text-[11px] sm:text-xs text-[#362723] bg-[#faf8f5] p-2.5 sm:p-3 rounded-lg sm:rounded-xl border border-[#e8ded5] italic line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[#362723] bg-[#faf8f5] p-2.5 sm:p-3 rounded-lg sm:rounded-xl border border-[#e8ded5] italic">
                     &ldquo;{st.solutions[0]}&rdquo;
                   </p>
                 </div>
