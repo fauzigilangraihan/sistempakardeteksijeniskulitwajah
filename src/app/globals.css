@@ -91,9 +91,13 @@
 
 /* Print styles for diagnosis report */
 @media print {
+  @page {
+    margin: 1.5cm;
+  }
   body {
     background: white !important;
-    color: black !important;
+    color: #1a1a1a !important;
+    font-size: 11pt;
   }
   .no-print {
     display: none !important;
@@ -101,9 +105,19 @@
   .print-only {
     display: block !important;
   }
-  .skin-glass-card {
+  /* Avoid dividing cards or tables across page boundaries awkwardly */
+  .bg-white, .rounded-3xl, table, tr, blockquote, .border-2, .border, .p-5, .p-6, .p-8 {
+    page-break-inside: avoid;
+    break-inside: avoid;
     box-shadow: none !important;
-    border: 1px solid #ccc !important;
-    background: white !important;
+    background-color: #ffffff !important;
+    border-color: #e8dcd0 !important;
+  }
+  /* High contrast colors for paper ink prints */
+  h1, h2, h3, h4, th, td, span, p {
+    color: #1a1a1a !important;
+  }
+  .text-emerald-700, .text-emerald-600 {
+    color: #047857 !important;
   }
 }

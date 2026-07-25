@@ -4,7 +4,7 @@ import { MapPin, Phone, Heart, ExternalLink, UserCheck, MessageSquare } from 'lu
 
 export function Footer() {
   return (
-    <footer className="bg-[#2c1e1a] text-[#fdfbf7] border-t border-[#3a2723]">
+    <footer className="bg-[#2c1e1a] text-[#fdfbf7] border-t border-[#3a2723] no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           

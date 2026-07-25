@@ -79,8 +79,54 @@ export default function HasilPage() {
   return (
     <div className="py-6 sm:py-10 bg-[#faf8f5] min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
-        {/* Printable Header */}
-        <div className="bg-white p-5 sm:p-8 rounded-3xl border border-[#e8dcd0] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        
+        {/* Professional Clinical Letterhead (Visible ONLY on PDF print) */}
+        <div className="hidden print:block border-b-4 border-[#362723] pb-4 mb-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="relative w-16 h-16 border-2 border-[#e8ded5] bg-white p-1 rounded-xl flex items-center justify-center">
+                <img
+                  src="/images/skin_icon.png"
+                  alt="SkinDerm Logo"
+                  className="object-contain w-12 h-12"
+                />
+              </div>
+              <div>
+                <h1 className="text-2xl font-black text-[#362723] tracking-tight uppercase">
+                  SkinDerm<span className="text-[#c86d51]">.Expert</span>
+                </h1>
+                <p className="text-xs text-[#786158] font-bold tracking-widest uppercase">
+                  Klinik Diagnostik Kulit Wajah
+                </p>
+                <p className="text-[10px] text-[#5c4a43] mt-0.5">
+                  Alamat: Sleman, Yogyakarta, Indonesia | Telp: +62 858-5269-2691
+                </p>
+              </div>
+            </div>
+            <div className="text-right">
+              <span className="px-3 py-1 rounded-full bg-[#f5ede6] text-[#b85b3b] text-[10px] font-extrabold border border-[#e8ded5]">
+                Laporan Hasil Diagnosa Pakar
+              </span>
+              <p className="text-[10px] text-[#5c4a43] mt-2 font-mono">
+                Tanggal: {formattedDate}
+              </p>
+            </div>
+          </div>
+          
+          <div className="mt-6 text-center">
+            <h2 className="text-xl font-bold text-[#2c1e1a] uppercase tracking-wide">
+              Hasil Identifikasi Jenis Kulit Wajah
+            </h2>
+            {patientName && patientName.trim().toLowerCase() !== 'pasien' && (
+              <p className="text-sm font-semibold text-[#5c443c] mt-1">
+                Nama Pengguna: <span className="text-[#2c1e1a] font-extrabold">{patientName}</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Printable Header (Web only) */}
+        <div className="bg-white p-5 sm:p-8 rounded-3xl border border-[#e8dcd0] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
           <div>
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#f4ebe1] text-[#b85b3b] text-[10px] sm:text-xs font-bold mb-2">
               <Award className="w-3.5 h-3.5" />
