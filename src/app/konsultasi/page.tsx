@@ -504,8 +504,8 @@ export default function KonsultasiPage() {
                       </div>
                     </div>
 
-                    {/* Certainty Option Grid - Clean, symmetric, premium 5-column mobile segment */}
-                    <div className="grid grid-cols-5 gap-1.5 w-full lg:flex lg:flex-wrap lg:w-auto">
+                    {/* Certainty Option Grid - Compact grid on mobile, spacious inline pills on desktop */}
+                    <div className="grid grid-cols-5 gap-1.5 w-full lg:flex lg:items-center lg:gap-2 lg:w-auto">
                       {CERTAINTY_OPTIONS.map((option) => {
                         const isOptionActive = currentVal === option.value;
                         
@@ -521,7 +521,7 @@ export default function KonsultasiPage() {
                               handleSelectOption(symptom.id, option.value);
                             }}
                             title={option.description}
-                            className={`py-2 rounded-xl text-[9px] sm:text-xs font-extrabold transition-all duration-150 border text-center flex flex-col justify-center items-center ${
+                            className={`py-2 lg:py-2.5 lg:px-4 rounded-xl text-[9px] sm:text-xs font-extrabold transition-all duration-150 border text-center flex flex-col lg:flex-row justify-center items-center ${
                               isOptionActive
                                 ? option.value === 0
                                   ? 'bg-[#3a2723] text-[#fdfbf7] border-[#3a2723] shadow-sm'
@@ -529,8 +529,8 @@ export default function KonsultasiPage() {
                                 : 'bg-[#faf8f5] text-[#4a352f] border-[#e8dcd0] hover:bg-[#f4ebe1] hover:border-[#c87d55]'
                             }`}
                           >
-                            <span className="block leading-none">{shortLabel}</span>
-                            <span className="block text-[7px] sm:text-[9px] opacity-75 font-mono mt-1">({option.value})</span>
+                            <span className="leading-none">{shortLabel}</span>
+                            <span className="text-[7px] sm:text-[9px] opacity-75 font-mono mt-1 lg:mt-0 lg:ml-1.5">({option.value})</span>
                           </button>
                         );
                       })}
