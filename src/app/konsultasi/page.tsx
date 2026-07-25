@@ -291,7 +291,7 @@ export default function KonsultasiPage() {
   );
 
   return (
-    <div className="py-10 bg-[#fdfbf7] min-h-screen">
+    <div className="py-6 sm:py-10 bg-[#faf8f5] min-h-screen">
       <canvas ref={canvasRef} className="hidden" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -504,10 +504,14 @@ export default function KonsultasiPage() {
                       </div>
                     </div>
 
-                    {/* Certainty Option Pills */}
-                    <div className="flex flex-wrap gap-1 sm:gap-1.5 sm:gap-2">
+                    {/* Certainty Option Grid - Clean, symmetric, premium 5-column mobile segment */}
+                    <div className="grid grid-cols-5 gap-1.5 w-full lg:flex lg:flex-wrap lg:w-auto">
                       {CERTAINTY_OPTIONS.map((option) => {
                         const isOptionActive = currentVal === option.value;
+                        
+                        // Clean concise Indonesian labels for both desktop/mobile
+                        const shortLabel = option.value === 0.0 ? 'Tidak' : option.value === 0.4 ? 'Mungkin' : option.value === 0.6 ? 'Cenderung' : option.value === 0.8 ? 'Hampir' : 'Pasti';
+                        
                         return (
                           <button
                             type="button"
@@ -517,15 +521,16 @@ export default function KonsultasiPage() {
                               handleSelectOption(symptom.id, option.value);
                             }}
                             title={option.description}
-                            className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[9px] sm:text-xs font-bold transition-all duration-150 border ${
+                            className={`py-2 rounded-xl text-[9px] sm:text-xs font-extrabold transition-all duration-150 border text-center flex flex-col justify-center items-center ${
                               isOptionActive
                                 ? option.value === 0
                                   ? 'bg-[#3a2723] text-[#fdfbf7] border-[#3a2723] shadow-sm'
-                                  : 'bg-[#d97757] text-white border-[#d97757] shadow-md shadow-[#d97757]/30 scale-105'
-                                : 'bg-[#fdfbf7] text-[#4a352f] border-[#e8dcd0] hover:bg-[#f4ebe1] hover:border-[#c87d55]'
+                                  : 'bg-[#d97757] text-white border-[#d97757] shadow-md shadow-[#d97757]/20 scale-[1.02]'
+                                : 'bg-[#faf8f5] text-[#4a352f] border-[#e8dcd0] hover:bg-[#f4ebe1] hover:border-[#c87d55]'
                             }`}
                           >
-                            {option.label.split(' ')[0]} ({option.value})
+                            <span className="block leading-none">{shortLabel}</span>
+                            <span className="block text-[7px] sm:text-[9px] opacity-75 font-mono mt-1">({option.value})</span>
                           </button>
                         );
                       })}

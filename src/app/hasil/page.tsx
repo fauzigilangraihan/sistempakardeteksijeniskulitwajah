@@ -77,7 +77,7 @@ export default function HasilPage() {
   };
 
   return (
-    <div className="py-10 bg-[#fdfbf7] min-h-screen">
+    <div className="py-6 sm:py-10 bg-[#faf8f5] min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         {/* Printable Header */}
         <div className="bg-white p-5 sm:p-8 rounded-3xl border border-[#e8dcd0] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
