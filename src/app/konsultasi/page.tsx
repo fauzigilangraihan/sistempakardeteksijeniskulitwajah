@@ -321,8 +321,22 @@ export default function KonsultasiPage() {
             </button>
           </div>
 
+          {/* User Name Input */}
+          <div className="mt-5 pt-5 border-t border-[#e8dcd0]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#4a352f] mb-2">
+              Nama Pengguna / Anda (Opsional)
+            </label>
+            <input
+              type="text"
+              placeholder="Contoh: Sastika, Dewi, Budi..."
+              value={patientName}
+              onChange={(e) => setPatientName(e.target.value)}
+              className="w-full max-w-md px-4 py-2.5 rounded-xl border border-[#e8dcd0] focus:outline-none focus:ring-2 focus:ring-[#d97757] text-sm bg-[#faf8f5] text-[#362723]"
+            />
+          </div>
+
           {/* AI Face Scanner Upload & Live Camera Box */}
-          <div className="mt-5 sm:mt-6 p-5 sm:p-6 rounded-2xl bg-[#fdfbf7] border-2 border-dashed border-[#d0b8a8] hover:border-[#d97757] transition-all">
+          <div className="mt-5 sm:mt-6 p-5 sm:p-6 rounded-2xl bg-[#faf8f5] border-2 border-dashed border-[#d0b8a8] hover:border-[#d97757] transition-all">
             <input
               type="file"
               ref={fileInputRef}
@@ -424,20 +438,6 @@ export default function KonsultasiPage() {
               </div>
             </div>
           )}
-
-          {/* Patient Name Input */}
-          <div className="mt-6 pt-6 border-t border-[#e8dcd0]">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#4a352f] mb-2">
-              Nama Pengguna / Anda (Opsional)
-            </label>
-            <input
-              type="text"
-              placeholder="Contoh: Sastika, Dewi, Budi..."
-              value={patientName}
-              onChange={(e) => setPatientName(e.target.value)}
-              className="w-full max-w-md px-4 py-2.5 rounded-xl border border-[#e8dcd0] focus:outline-none focus:ring-2 focus:ring-[#d97757] text-sm bg-[#fdfbf7]"
-            />
-          </div>
         </div>
 
         {/* Symptoms Form */}
